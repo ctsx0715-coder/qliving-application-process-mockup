@@ -6,6 +6,6 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/QLiving_Application_Mockup.html" }
+    { "source": "/", "destination": "/QLiving_Application_Mockup" }
   ]
 }
