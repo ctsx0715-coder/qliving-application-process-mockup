@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept: Q Living application journey</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Arial,sans-serif;background:#E9ECF1;color:#1A1A1A;padding:24px}
+.wrap{display:flex;gap:40px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.panel{width:360px;font-size:14px;line-height:1.45}
+.panel h1{font-size:20px;margin-bottom:6px}.panel h2{font-size:13px;margin:18px 0 8px;color:#C4001A;letter-spacing:.06em}
+.panel button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:9px 12px;border-radius:8px;margin-bottom:6px;font:inherit;cursor:pointer}
+.panel button.on{background:#071831;color:#fff}
+.panel ul{padding-left:18px}.panel li{margin-bottom:5px}.rec{background:#fff;border-radius:8px;padding:10px 12px;font-size:13px}.rec ol{padding-left:18px;margin-top:6px}
+.note{color:#5F6773;font-size:12px;margin-top:14px}
+.phone{width:414px;height:868px;background:#111;border-radius:66px;padding:12px;position:relative;box-shadow:inset 0 0 0 2px #55585e,0 18px 40px rgba(0,0,0,.22);flex:none}
+.screen{width:390px;height:844px;border-radius:54px;overflow:hidden;background:#fff;display:flex;flex-direction:column;position:relative}
+.island{position:absolute;top:23px;left:144px;width:126px;height:36px;background:#000;border-radius:20px;z-index:3}
+.status{height:54px;background:#5DA9A1;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:4px 34px 0;font-weight:600;font-size:16px;flex:none}
+.bat{width:25px;height:12px;border:1.5px solid #fff;border-radius:3px;position:relative}.bat:after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:#fff}
+.head{background:#5DA9A1;color:#fff;text-align:center;padding:6px 0 12px;flex:none}.head b{letter-spacing:.14em;font-size:17px;display:block}.head span{font-size:12px}
+.prog{display:flex;gap:4px;padding:10px 20px 0;flex:none}.prog i{flex:1;height:4px;border-radius:2px;background:#D8DCDB}.prog i.on{background:#5DA9A1}
+.body{flex:1;overflow-y:auto;padding:16px 20px 34px;scrollbar-width:none}.body::-webkit-scrollbar{display:none}
+.home{position:absolute;bottom:8px;left:128px;width:134px;height:5px;border-radius:3px;background:#111}
+h3{font-size:21px;margin-bottom:8px}p{font-size:14px;line-height:1.45;margin-bottom:10px}
+label{display:block;font-size:11px;font-weight:700;color:#5F6773;text-transform:uppercase;letter-spacing:.05em;margin:9px 0 4px}
+input,select{width:100%;height:40px;border:1px solid #C9CED6;border-radius:10px;padding:0 11px;font:inherit;font-size:15px;background:#fff;color:#1A1A1A}
+input[readonly]{background:#F2F4F7;color:#5F6773}
+.two{display:flex;gap:10px}.two>div{flex:1;min-width:0}
+.chk{display:flex;gap:9px;align-items:flex-start;margin:12px 0;font-size:12.5px;line-height:1.4;text-transform:none;letter-spacing:0;font-weight:400;color:#1A1A1A}.chk input{width:18px;height:18px;flex:none}
+.btn{width:100%;height:46px;border:0;border-radius:12px;background:#C2633F;color:#fff;font:inherit;font-weight:700;font-size:15px;margin-top:10px;cursor:pointer}
+.btn.alt{background:#fff;color:#1A1A1A;border:1px solid #9AA1AC}
+.box{background:#F2F4F7;border-radius:12px;padding:12px;font-size:13px;line-height:1.45;margin:10px 0}
+.box.good{background:#E3F1EE}.box.bad{background:#FBE9E2}
+.err{background:#FBE9E2;color:#8A2E10;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:12px}
+.tick{width:74px;height:74px;border-radius:50%;background:#5DA9A1;color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center;margin:14px auto 18px}
+.tick.warn{background:#C2633F}
+.c{text-align:center}
+.slots button{width:100%;padding:11px;border-radius:10px;border:1px solid #C9CED6;background:#fff;margin-bottom:7px;font:inherit;font-size:14px;cursor:pointer}
+.slots button.on{border:2px solid #5DA9A1;background:#E3F1EE;font-weight:700}
+.help{border-top:1px solid #D8DCDB;margin-top:16px;padding-top:12px}.help h4{font-size:15px}.help .btn{height:40px;margin-top:8px;font-size:14px}
+.concept{font-size:10.5px;color:#5F6773;text-align:center;margin-top:14px}
+body.shot{background:transparent;padding:0}body.shot .panel{display:none}body.shot .wrap{display:block}body.shot .phone{box-shadow:inset 0 0 0 2px #55585e}
+</style></head><body>
+<div class="wrap">
+<div class="phone"><div class="island"></div><div class="screen">
+<div class="status"><span>9:41</span><div class="bat"></div></div>
+<div class="head"><b>Q LIVING</b><span id="sub"></span></div>
+<div class="prog" id="prog"></div>
+<div class="body" id="body"></div><div class="home"></div></div></div>
+<div class="panel">
+<h1>Application journey: concept</h1>
+<p>Clickable prototype. Nothing is saved or sent; the lead record below only shows what a database would hold. Identity and bank fields are locked sample values.</p>
+<h2>JUMP TO A STEP</h2><div id="nav"></div>
+<h2>RULES ON THIS SCREEN</h2><ul id="rules"></ul>
+<h2>LEAD RECORD (PROPOSED DATABASE)</h2><div id="rec" class="rec"></div>
+<p class="note">Rules and thresholds are proposals to be confirmed by Q Living. Prices are from qliving.co.za on 26 November 2026. Demo date: 26 November 2026. Credit results are simulated.</p>
+</div></div>
+<script>
+const TODAY=new Date('2026-11-26');
+const UNITS={"The Ox, Ferndale":{"Bachelor":5550,"1 Bedroom":6150,"2 Bedroom":7750},"Clark on Kent, Ferndale":{"Bachelor":5150,"1 Bedroom":6400},"The Homage, Bramley":{"Bachelor":5250,"1 Bedroom":6500,"2 Bedroom":8000}};
+const LIMITS={"Bachelor":[3,2],"1 Bedroom":[4,2],"2 Bedroom":[6,4]};
+const s={building:"The Ox, Ferndale",unit:"Bachelor",move:"2027-01-01",income:18000,joint:false,income2:0,adults:1,children:0,name:"Thandi Sample",cell:"082 000 0000",c1:false,email:"thandi@example.com",dob:"1998-04-12",c2:false,credit:"clear",slot:"",viewed:false,c3:false,screen:"qualify",err:"",when:"Morning",called:false};
+const rent=()=>UNITS[s.building][s.unit], need=()=>rent()*3, total=()=>Number(s.income)+(s.joint?Number(s.income2):0);
+const R=n=>"R"+Number(n).toLocaleString('en-US');
+const later=()=>(new Date(s.move)-TODAY)/864e5>60;
+const age=()=>(TODAY-new Date(s.dob))/(365.25*864e5);
+const STEP={qualify:1,notyet:1,qualified:1,nurture:1,details:2,credit:3,creditok:3,review:3,declined:3,viewing:4,booked:4,final:5,done:5};
+const SUB=["","Step 1 of 5: Check if you qualify","Step 2 of 5: Your details","Step 3 of 5: Credit check","Step 4 of 5: View the unit","Step 5 of 5: Final application"];
+const RULES={
+qualify:["Gross income, including a co-applicant, must be at least 3 times rent","Adults and total occupants must fit the unit: bachelor 3 (2 adults), 1 bedroom 4 (2 adults), 2 bedroom 6 (4 adults)","Move-in date cannot be in the past; more than 60 days away goes to a nurture list","Name, a 10 digit cell number and consent are required"],
+notyet:["Failing income or occupancy stops here, with another route offered"],qualified:["Only people who pass are counted as soft leads"],nurture:["Qualified but moving later: kept informed, not pushed to the team yet"],
+details:["Valid email required","Applicant must be 18 or older","ID or passport required (locked sample here)"],
+credit:["Credit check runs only with explicit consent","No banking details needed at this step"],
+creditok:["Clear result unlocks viewing booking"],review:["Borderline result: viewing still offered, extra documents requested"],declined:["Declined: no final application yet; co-applicant route offered"],
+viewing:["Only people who passed or need review can book","One slot must be chosen","A call request is saved to the lead record for follow-up"],booked:["Final application unlocks after the viewing","In a live build, the team confirms attendance"],
+final:["Available only after credit check and viewing","Bank details and terms required (locked sample here)"],done:["Counted as a submitted application"]};
+const opt=(list,v)=>list.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('');
+const inp=(k,l,t="text",x="")=>`<label for="${k}">${l}</label><input id="${k}" data-k="${k}" type="${t}" value="${s[k]}" ${x}>`;
+const chk=(k,t)=>`<label class="chk"><input type="checkbox" data-k="${k}" ${s[k]?'checked':''}><span>${t}</span></label>`;
+const btn=(t,a,alt)=>`<button class="btn ${alt?'alt':''}" data-a="${a}">${t}</button>`;
+const err=()=>s.err?`<div class="err" role="alert">${s.err}</div>`:'';
+const V={
+qualify:()=>`<label for="building">Building</label><select id="building" data-k="building">${opt(Object.keys(UNITS),s.building)}</select>
+<label for="unit">Unit type</label><select id="unit" data-k="unit">${opt(Object.keys(UNITS[s.building]),s.unit)}</select>
+<div class="box">From <b>${R(rent())}</b> a month. Income guide: <b>${R(need())}</b> before deductions.</div>
+<div class="two"><div>${inp('move','Move-in date','date')}</div><div>${inp('income','Gross income (R)','number','min="0"')}</div></div>
+${chk('joint','Apply with a co-applicant')}${s.joint?inp('income2','Co-applicant gross income (R)','number','min="0"'):''}
+<div class="two"><div>${inp('adults','Adults','number','min="1"')}</div><div>${inp('children','Children','number','min="0"')}</div></div>
+${inp('name','Name and surname')}${inp('cell','Cell number','tel')}${chk('c1','I agree Q Living may contact me about this enquiry (POPIA).')}${err()}${btn('Check if I qualify','q')}`,
+qualified:()=>`<div class="tick">✓</div><div class="c"><h3>You qualify</h3><p>You meet the income guide for this unit.</p></div><div class="box good">${s.building}<br>${s.unit} from ${R(rent())} a month</div><div class="box">Before moving in: rent, deposit, R1,000 admin fee (non-refundable), R200 key deposit and service charges.</div>${btn('Continue','go:details')}${btn('Change my answers','go:qualify',1)}`,
+notyet:()=>`<div class="tick warn">!</div><div class="c"><h3>Not quite yet</h3></div>${s.why.map(w=>`<div class="box bad">${w}</div>`).join('')}${btn('Add a co-applicant','co')}${btn('Try another unit','go:qualify',1)}${btn('Keep me updated','go:nurture',1)}`,
+nurture:()=>`<div class="tick">✓</div><div class="c"><h3>We will keep you posted</h3><p>We will be in touch about suitable units closer to your move-in date.</p></div>${btn('Start again','reset',1)}`,
+details:()=>`<h3>Your details</h3><div class="box">Saved: ${s.building}, ${s.unit}</div>${inp('email','Email address','email')}<label>ID or passport number (sample)</label><input readonly value="000000 0000 000">${inp('dob','Date of birth','date')}${err()}${btn('Save and continue','d')}${btn('Back','go:qualify',1)}`,
+credit:()=>`<h3>Quick credit check</h3><p>This checks that the rent is affordable for you. Then you view the unit. No bank details are needed yet.</p><div class="box">We use your name, ID number and date of birth with a registered credit bureau.</div>
+<label for="credit">Demo only: simulate result</label><select id="credit" data-k="credit"><option value="clear" ${s.credit=='clear'?'selected':''}>Clear</option><option value="review" ${s.credit=='review'?'selected':''}>Needs review</option><option value="declined" ${s.credit=='declined'?'selected':''}>Declined</option></select>
+${chk('c2','I consent to Q Living running a credit check on my profile.')}${err()}${btn('Run my credit check','cr')}${btn('Back','go:details',1)}`,
+creditok:()=>`<div class="tick">✓</div><div class="c"><h3>Credit check passed</h3><p>You can now book a viewing.</p></div>${btn('Book a viewing','go:viewing')}`,
+review:()=>`<div class="tick warn">!</div><div class="c"><h3>A few more things</h3><p>We need to take a closer look. You can still view the unit.</p></div><div class="box">Please bring 3 months of payslips and bank statements.</div>${btn('Book a viewing','go:viewing')}`,
+declined:()=>`<div class="tick warn">!</div><div class="c"><h3>We cannot continue yet</h3><p>The credit check did not meet our criteria. You may ask the credit bureau for your report.</p></div>${btn('Add a co-applicant','co')}${btn('Chat to our team','noop',1)}`,
+viewing:()=>`<h3>View before you apply</h3><p>${s.building}, ${s.unit}</p><div class="slots">${["Sat 28 November, 10:00","Mon 30 November, 12:30","Tue 1 December, 17:00","3D virtual tour now"].map(x=>`<button class="${s.slot==x?'on':''}" data-a="slot:${x}">${x}</button>`).join('')}</div>${err()}${btn('Confirm viewing','v')}
+<div class="help"><h4>Prefer to talk first?</h4>${s.called?`<div class="box good">Call requested. We will phone ${s.cell.replace(/[<>"&]/g,'')} (${s.when.toLowerCase()}).</div>`:`<label for="when">Best time to call</label><select id="when" data-k="when">${opt(["Morning","Afternoon","After 5pm"],s.when)}</select>${btn('Request a call','call',1)}`}
+<div class="two"><div>${btn('Contact us','noop',1)}</div><div>${btn('WhatsApp us','noop',1)}</div></div></div>`,
+booked:()=>`<div class="tick">✓</div><div class="c"><h3>Viewing set</h3><p>${s.slot}</p></div><div class="box">Once you have seen the unit, your final application opens. Everything so far is saved.</div>${btn('I have viewed: continue','seen')}${btn('Change time','go:viewing',1)}`,
+final:()=>`<h3>Final application</h3><div class="box good">Credit check done. Viewing done.</div><label>Bank (sample)</label><input readonly value="Sample Bank"><label>Account type</label><input readonly value="Savings"><label>Account number (sample)</label><input readonly value="0000 0000 00"><label>Account holder</label><input readonly value="${s.name.replace(/"/g,'')}"><label>Bank confirmation letter</label><div class="box">Upload (disabled in this concept)</div>${chk('c3','I confirm my details are correct and agree to the terms.')}${err()}${btn('Submit application','f')}`,
+done:()=>`<div class="tick">✓</div><div class="c"><h3>Application received</h3><p>Thank you. Our team will review it and give you feedback.</p></div><div class="box">${s.building}<br>${s.unit}</div>${btn('Start again','reset',1)}`};
+let lead=null;
+function log(step,group,next){if(!lead)return;lead.group=group;lead.next=next;lead.steps.push(step)}
+function showRec(){const el=document.getElementById('rec');el.innerHTML=!lead?'No record yet. One is created when step 1 is submitted with consent.':
+`<b>${lead.name.replace(/</g,'&lt;')}</b>, ${lead.cell.replace(/</g,'&lt;')}<br>${s.building}, ${s.unit}<br>Group: <b>${lead.group}</b><br>Follow up: ${lead.next}<ol>${lead.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`}
+function draw(){showRec();const n=STEP[s.screen];sub.textContent=SUB[n];prog.innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');
+body.innerHTML=V[s.screen]()+'<div class="concept">Concept preview. Not a live form.</div>';rules.innerHTML=RULES[s.screen].map(r=>`<li>${r}</li>`).join('');
+nav.innerHTML=[["qualify","1. Check if you qualify"],["details","2. Your details"],["credit","3. Credit check"],["viewing","4. View the unit"],["final","5. Final application"]].map(([k,t])=>`<button class="${STEP[k]==n?'on':''}" data-a="go:${k}">${t}</button>`).join('');}
+function go(x){s.screen=x;s.err="";draw();body.scrollTop=0}
+function fail(m){s.err=m;draw();body.scrollTop=body.scrollHeight}
+function qualify(){const e=[];if(!s.move||new Date(s.move)<TODAY)e.push("choose a move-in date from today");if(!(Number(s.income)>0))e.push("enter your income");
+if(!s.name.trim())e.push("enter your name");if(s.cell.replace(/\D/g,'').length!==10)e.push("enter a 10 digit cell number");if(!(Number(s.adults)>=1)||Number(s.children)<0)e.push("check the occupant numbers");if(!s.c1)e.push("tick the consent box");
+if(e.length)return fail("To continue: "+e.join(", ")+".");
+const [max,ad]=LIMITS[s.unit];s.why=[];
+if(total()<need())s.why.push(`Income guide for this unit is ${R(need())}. You entered ${R(total())}.`);
+if(Number(s.adults)>ad||Number(s.adults)+Number(s.children)>max)s.why.push(`A ${s.unit.toLowerCase()} unit allows up to ${max} people, no more than ${ad} adults.`);
+if(!lead)lead={steps:[]};lead.name=s.name;lead.cell=s.cell;
+if(s.why.length)log("Step 1: did not qualify","Not qualified","Suggest another unit or co-applicant");else if(later())log("Step 1: qualified, moving later","Nurture","Contact closer to move-in date");else log("Step 1: qualified","Good lead","Help finish details");
+go(s.why.length?"notyet":later()?"nurture":"qualified")}
+document.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;s[k]=e.target.type=='checkbox'?e.target.checked:e.target.value;
+if(k=='building'&&!UNITS[s.building][s.unit])s.unit="Bachelor";if(['building','unit','joint'].includes(k)){const t=body.scrollTop;draw();body.scrollTop=t}});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k&&e.target.type!='checkbox')s[k]=e.target.value});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const [a,v]=[b.dataset.a.split(':')[0],b.dataset.a.slice(b.dataset.a.indexOf(':')+1)];
+if(a=='go')go(v);if(a=='q')qualify();if(a=='co'){s.joint=true;s.credit='clear';go('qualify')}if(a=='reset')location.reload();
+if(a=='d'){if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.email))return fail("Enter a valid email address.");if(!(age()>=18))return fail("Applicants must be 18 or older.");log('Step 2: details saved','Good lead','Invite to credit check');go('credit')}
+if(a=='cr'){if(!s.c2)return fail("Please give consent for the credit check.");log(...{clear:['Step 3: credit clear','Good lead','Book a viewing'],review:['Step 3: credit needs review','Watch','Request payslips and statements'],declined:['Step 3: credit declined','Not qualified','Offer co-applicant route']}[s.credit]);go({clear:'creditok',review:'review',declined:'declined'}[s.credit])}
+if(a=='call'){s.called=true;s.err='';log('Step 4: call requested',s.credit=='review'?'Watch':'Good lead','Call back ('+s.when.toLowerCase()+')');const t=body.scrollTop;draw();body.scrollTop=t}
+if(a=='slot'){s.slot=v;s.err="";draw()}if(a=='v'){if(!s.slot)return fail("Choose a viewing option.");log('Step 4: viewing chosen',s.credit=='review'?'Watch':'Good lead','Confirm viewing');go('booked')}
+if(a=='seen'){s.viewed=true;log('Step 4: viewed',s.credit=='review'?'Watch':'Good lead','Help finish final application');go('final')}if(a=='f'){if(!s.c3)return fail("Please accept the terms.");log('Step 5: application submitted',s.credit=='review'?'Watch':'Good lead','Review application');go('done')}});
+const q=new URLSearchParams(location.search);
+if(q.get('shot')){document.body.className='shot';const x=q.get('shot');s.screen=x;s.c1=s.c2=true;s.slot="Sat 28 November, 10:00";if(x=='notyet'){s.income=12000;s.why=["Income guide for this unit is R16,650. You entered R12,000."]}}
+draw();
+</script></body></html>
